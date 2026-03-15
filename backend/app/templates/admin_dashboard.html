@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <header class="topbar">
+        <h1>Admin Dashboard</h1>
+        <a href="/" class="btn btn-outline">Home</a>
+    </header>
+
+    <main class="page-grid">
+        <section class="panel stats-panel">
+            <h2>System Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-box"><span>Total Students</span><strong id="totalStudents">0</strong></div>
+                <div class="stat-box"><span>Marked Today</span><strong id="markedToday">0</strong></div>
+                <div class="stat-box"><span>Attendance %</span><strong id="attendancePercent">0%</strong></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Live Location</h2>
+            <p id="locationInfo">Waiting for GPS updates...</p>
+            <div id="map"></div>
+        </section>
+
+        <section class="panel">
+            <h2>CCTV Live Feed (ESP32-CAM)</h2>
+            <div class="cctv-wrap">
+                <iframe id="cctvFrame" title="CCTV feed" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Website Webcam Attendance</h2>
+            <p id="webcamStatus">Webcam is off.</p>
+            <div class="webcam-wrap">
+                <video id="browserWebcam" autoplay muted playsinline></video>
+                <canvas id="webcamOverlayCanvas" class="webcam-overlay"></canvas>
+            </div>
+            <canvas id="browserCaptureCanvas" class="hidden-canvas"></canvas>
+            <div class="action-row">
+                <button class="btn" id="startWebcamBtn" type="button">Start Webcam</button>
+                <button class="btn btn-outline" id="stopWebcamBtn" type="button">Stop Webcam</button>
+            </div>
+            <ul id="webcamEvents" class="event-list"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Register Student via Webcam</h2>
+            <form id="registerStudentForm" class="register-form">
+                <input id="regName" type="text" placeholder="Student Name" required />
+                <input id="regRoll" type="text" placeholder="Roll Number" required />
+                <input id="regParentName" type="text" placeholder="Parent Name" required />
+                <input id="regParentContact" type="text" placeholder="Parent Contact" required />
+                <button class="btn" id="registerFromWebcamBtn" type="submit">Capture & Register</button>
+            </form>
+            <p id="registrationStatus">Fill details and click Capture & Register.</p>
+        </section>
+
+        <section class="panel panel-wide">
+            <h2>Recent Attendance</h2>
+            <div class="action-row">
+                <button class="btn btn-outline" id="resetAttendanceBtn" type="button">Reset Today's Attendance</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Roll Number</th>
+                        <th>Status</th>
+                        <th>Time</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceRows"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

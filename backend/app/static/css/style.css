@@ -1,0 +1,261 @@
+:root {
+    --bg: #eef4ed;
+    --bg-soft: #d5e5d1;
+    --ink: #1f2a1f;
+    --accent: #1d7874;
+    --accent-2: #679289;
+    --panel: rgba(255, 255, 255, 0.88);
+    --shadow: 0 12px 40px rgba(27, 44, 27, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 20%, #cce3de 0, transparent 35%),
+        radial-gradient(circle at 90% 10%, #f1f7ed 0, transparent 30%),
+        linear-gradient(140deg, var(--bg), var(--bg-soft));
+}
+
+.landing {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.hero-card {
+    width: min(720px, 100%);
+    background: var(--panel);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.2rem, 4vw, 2.8rem);
+    animation: rise 0.9s ease;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    backdrop-filter: blur(8px);
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+.action-row {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 0.6rem 1.1rem;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.page-grid {
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+}
+
+.panel {
+    background: var(--panel);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    animation: fadeSlide 0.8s ease;
+}
+
+.panel-wide {
+    grid-column: 1 / -1;
+}
+
+.stats-grid {
+    margin-top: 0.7rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    gap: 0.6rem;
+}
+
+.stat-box {
+    border: 1px solid rgba(29, 120, 116, 0.3);
+    border-radius: 12px;
+    padding: 0.7rem;
+}
+
+.stat-box span {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.stat-box strong {
+    font-size: 1.4rem;
+}
+
+#map,
+#parentMap {
+    width: 100%;
+    height: 290px;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+.cctv-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#cctvFrame {
+    width: 100%;
+    min-height: 320px;
+    border: none;
+    background: #000;
+}
+
+.webcam-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #000;
+}
+
+#browserWebcam {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    object-fit: contain;
+    background: #000;
+}
+
+.webcam-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hidden-canvas {
+    display: none;
+}
+
+.event-list {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+    max-height: 130px;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.6rem;
+    border-bottom: 1px solid #d9e4d6;
+}
+
+.lookup-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.7rem;
+}
+
+.lookup-form input {
+    min-width: 220px;
+    border: 1px solid #adc2b2;
+    border-radius: 8px;
+    padding: 0.55rem;
+}
+
+.register-form {
+    margin-top: 0.7rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.register-form input {
+    border: 1px solid #adc2b2;
+    border-radius: 8px;
+    padding: 0.55rem;
+}
+
+.register-form button {
+    grid-column: 1 / -1;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .register-form {
+        grid-template-columns: 1fr;
+    }
+
+    #cctvFrame {
+        min-height: 220px;
+    }
+}

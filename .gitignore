@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.venv/
+.env
+backend/.env
+backend/data/captures/
+backend/smart_bus.db
+.vscode/
